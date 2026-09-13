@@ -25,7 +25,7 @@ class Admin::ServerCheck::ElasticSearchRunner
     if running_version.blank?
       return pending(data: { reason: :running_check, running_version: :missing }, severity:)
     elsif !compatible_version?
-      return pending(data: { reason: :version_check, running_version:, required_version: }, severity:)
+      return pending(data: { reason: :version_check, distribution: distribution_name, running_version:, required_version: }, severity:)
     elsif cluster_health['status'] == 'red'
       return pending(data: { reason: :cluster_health_red }, severity:)
     elsif !indexes_match?
@@ -79,8 +79,16 @@ class Admin::ServerCheck::ElasticSearchRunner
     Chewy.client.info['version']['minimum_wire_compatibility_version']
   end
 
+  def opensearch?
+    Chewy.client.info.dig('version', 'distribution') == 'opensearch'
+  end
+
+  def distribution_name
+    opensearch? ? 'OpenSearch' : 'Elasticsearch'
+  end
+
   def required_version
-    REQUIRED_VERSION
+    opensearch? ? '1.x' : REQUIRED_VERSION
   end
 
   def compatible_version?

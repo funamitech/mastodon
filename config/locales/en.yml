@@ -1150,7 +1150,7 @@ en:
               preset_single_node_html: Your Elasticsearch cluster has only one node, <code>ES_PRESET</code> should be set to <code>single_node_cluster</code>
               reset_chewy_html: Your Elasticsearch system index is outdated due to a setting change. Please run <code>tootctl search deploy --reset-chewy</code> to update it
               running_check_html: Could not connect to Elasticsearch. Please check that it is running, or disable full-text search
-              version_check_html: Elasticsearch %{running_version} is running while %{required_version} is required
+              version_check_html: '%{distribution} %{running_version} is running while %{required_version} is required'
             title: There are issues with Elasticsearch
           running:
             title: The server is checking Elasticsearch configuration
