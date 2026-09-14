@@ -49,6 +49,10 @@
   overflow: hidden;
   background-color: var(--color-bg-highlight);
   flex-shrink: 0;
+
+  :global(.emojione) {
+    max-width: 75%;
+  }
 }
 
 .itemHashUses {
