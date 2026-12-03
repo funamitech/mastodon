@@ -1,0 +1,90 @@
+// Mastodon Modern on glitch-soc's redesigned layout (5.0). The stylesheet
+// shipped by Mastodon Modern targets the previous layout's containers, which
+// are gone, so its look is carried over to their replacements here.
+//
+// The redesign styles those containers with CSS modules, whose stylesheets
+// load after the skin's, so every rule here is nested in `:root body` to win
+// over them on specificity rather than on load order.
+
+:root {
+  --modern-panel-color: color-mix(in srgb, var(--color-bg-brand-base) 9%, var(--modern-page-color));
+}
+
+:root body {
+  // The navigation sits on the page tint, like Modern's old side panels
+  ._feat_navigation_panel__root {
+    --navigation-background-color: var(--modern-page-color);
+  }
+
+  ._comp_columns_area_styles_multi_column__navigationWrapper {
+    background: var(--modern-page-color);
+  }
+
+  @media (min-width: 760px) {
+    // The column is one floating, tinted panel
+    ._comp_columns_area__main {
+      position: relative;
+      z-index: 2; // above the navigation, so the column's shadow falls on it evenly
+      background: none;
+      margin-top: 30px;
+    }
+
+    ._comp_column__root,
+    &.layout-multiple-columns ._comp_column__root {
+      background: var(--modern-panel-color);
+      border-inline: 0;
+      border-radius: var(--panel-radius) var(--panel-radius) 0 0;
+      box-shadow: var(--column-shadow);
+    }
+
+    ._comp_column_header__root {
+      background: var(--modern-page-color);
+      padding-top: 0;
+      margin-inline: 0;
+    }
+
+    ._comp_column_header__layout {
+      background: var(--modern-panel-color);
+      border: 0;
+      border-radius: var(--panel-radius) var(--panel-radius) 0 0;
+    }
+
+    ._comp_column_header__extraStickyContent {
+      background: var(--modern-panel-color);
+      border-inline: 0;
+    }
+  }
+
+  @media (max-width: 759px) {
+    // On phones the panel fills the screen
+    ._comp_columns_area__main,
+    ._comp_column_header__root,
+    ._comp_column_header__layout,
+    ._comp_column_header__extraStickyContent {
+      background: var(--modern-panel-color);
+    }
+
+    // The bottom navigation lets the timeline show through, blurred
+    ._feat_navigation_panel_mobile_nav__floatingCard {
+      background: color-mix(in srgb, var(--modern-page-color) 75%, transparent);
+      backdrop-filter: blur(10px);
+      border-top: 0;
+    }
+  }
+
+  // Settings and admin pages: Modern lays its tinted field groups straight on
+  // the page, so drop the card the redesign puts the content on
+  .admin-wrapper .content-wrapper {
+    background: none;
+    border: 0;
+  }
+
+  // Statuses sit on the panel; Modern draws its own inset dividers between them
+  ._comp_status__root.focusable {
+    background: none;
+  }
+
+  ._comp_status__variantFeed {
+    border-bottom: 0;
+  }
+}

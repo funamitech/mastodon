@@ -3,7 +3,7 @@
   --emoji-size: 2em;
   --avatar-size: 46px;
   --radius: 12px;
-  --radius-round: 24px;
+  --modern-radius-round: 24px;
   --panel-radius: var(--radius);
   --hover-color: rgba(170,170,170,0.07);
   --elevated-color: rgba(150,150,200,0.1);
@@ -15,6 +15,7 @@
   --shadow-med: 0 8px 60px -30px rgba(0,0,0,0.1);
   --column-shadow: 0 8px 24px 12px rgba(0,0,0,0.02);
   --background-border-color: var(--border-color);
+  --modern-page-color: color-mix(in srgb, var(--color-bg-desktop) 91%, black);
 }
 @media (max-width: 759px) {
   :root {
@@ -27,11 +28,8 @@
 body {
   font-display: swap !important;
 }
-body.app-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.09);
+body.app-body {
+  background: var(--modern-page-color);
 }
 p {
   line-height: 1.5;
@@ -106,20 +104,15 @@ a:focus-visible,
 button.icon-button {
   --hover-bg-color: var(--hover-color);
 }
-:not(body):not(.scrollable)::-webkit-scrollbar {
-  width: 6px;
-  margin-block: 10px;
+html.custom-scrollbars {
+  scrollbar-color: var(--color-text-secondary) var(--modern-page-color);
 }
-:not(body):not(.scrollable)::-webkit-scrollbar-track {
-  background: none;
+html.custom-scrollbars :not(body):not(.scrollable) {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
 }
-:not(body):not(.scrollable)::-webkit-scrollbar-thumb {
-  border-radius: 100px;
-  transition: background-color 0.2s;
-}
-:not(body):not(.scrollable):not(:hover)::-webkit-scrollbar-thumb {
-  background: none;
-  padding-block: 10px;
+html.custom-scrollbars :not(body):not(.scrollable):hover {
+  scrollbar-color: var(--color-text-secondary) transparent;
 }
 @media (prefers-reduced-motion: no-preference) {
   body:not(.reduce-motion) .ui__navigation-bar__item,
@@ -513,7 +506,7 @@ button.icon-button {
   margin-inline: -5px;
 }
 .search input {
-  border-radius: var(--radius-round) !important;
+  border-radius: var(--modern-radius-round) !important;
 }
 .search__popout {
   border-radius: var(--radius);
@@ -1217,7 +1210,8 @@ button.icon-button {
     width: calc(100% - (var(--avatar-size) + 10px));
   }
 }
-.status__content {
+.status__content,
+:root body ._comp_status_content__root {
   text-align: unset !important;
   line-height: 1.5;
 }
@@ -1232,13 +1226,16 @@ button.icon-button {
 .status__content.status__content--with-spoiler > p:first-child {
   margin-bottom: 0;
 }
-.status__content p:empty {
+.status__content p:empty,
+:root body ._comp_status_content__root p:empty {
   max-height: 0;
 }
-.status__content picture {
+.status__content picture,
+:root body ._comp_status_content__root picture {
   display: contents;
 }
-.status__content .custom-emoji {
+.status__content .custom-emoji,
+:root body ._comp_status_content__root .custom-emoji {
   display: inline-block;
   height: var(--emoji-size) !important;
   min-width: var(--emoji-size) !important;
@@ -1268,7 +1265,7 @@ button.icon-button {
   position: relative !important;
   background: var(--elevated-color);
   padding: 12px 14px;
-  border-radius: var(--radius-round);
+  border-radius: var(--modern-radius-round);
   border-top-left-radius: 6px;
   box-sizing: border-box;
   margin-bottom: 0;
@@ -1428,7 +1425,7 @@ button.icon-button {
 }
 .hashtag-bar a {
   position: relative;
-  border-radius: var(--radius-round);
+  border-radius: var(--modern-radius-round);
   background: var(--elevated-color);
 }
 .hashtag-bar a::after {
@@ -1518,10 +1515,10 @@ button.icon-button {
   justify-content: center;
   flex-grow: 1;
 }
-.item-list > article > div {
+.item-list > article > :is(div, article) {
   position: relative;
 }
-.item-list > article > div::after {
+.item-list > article > :is(div, article)::after {
   content: "";
   position: absolute;
   bottom: 0px;
@@ -1530,7 +1527,7 @@ button.icon-button {
   pointer-events: none;
 }
 @media (min-width: 760px) {
-  .layout-single-column .item-list > article > div::after {
+  .layout-single-column .item-list > article > :is(div, article)::after {
     inset-inline: calc(var(--radius) + 10px);
   }
 }
@@ -2175,7 +2172,12 @@ button.icon-button {
   align-items: center;
   padding: 0 !important;
 }
+.admin-wrapper .input.radio_buttons .radio > label {
+  display: flex;
+  align-items: center;
+}
 .admin-wrapper label input {
+  order: -1;
   margin: 0;
   margin-inline-end: 10px !important;
   position: static !important;
@@ -2415,7 +2417,7 @@ button.icon-button {
   max-width: 350px;
 }
 .drawer__header {
-  border-radius: var(--radius-round);
+  border-radius: var(--modern-radius-round);
   background: var(--elevated-color);
   margin-inline: 15px;
   overflow: hidden;
