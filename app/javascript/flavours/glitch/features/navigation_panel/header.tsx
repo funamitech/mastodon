@@ -12,7 +12,7 @@ import {
 } from '@phosphor-icons/react';
 
 import { Button, IconButton } from '@/flavours/glitch/components/button';
-import { IconLogo } from '@/flavours/glitch/components/logo';
+import { MastodonLogo } from '@/flavours/glitch/components/logo';
 import { useIdentity } from '@/flavours/glitch/identity_context';
 import { customAppIcon, domain, title } from '@/flavours/glitch/initial_state';
 import { openNewComposer } from '@/flavours/glitch/reducers/slices/composer';
@@ -118,7 +118,7 @@ export const LogoLockup: React.FC<{
             id='navigation_bar.powered_by_mastodon'
             defaultMessage='powered by {logo}Mastodon'
             values={{
-              logo: <IconLogo role='presentation' />,
+              logo: <MastodonLogo role='presentation' />,
             }}
           />
         </span>

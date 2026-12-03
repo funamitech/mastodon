@@ -12,7 +12,7 @@ import {
 } from '@phosphor-icons/react';
 
 import { Button, IconButton } from '@/mastodon/components/button';
-import { IconLogo } from '@/mastodon/components/logo';
+import { MastodonLogo } from '@/mastodon/components/logo';
 import { useIdentity } from '@/mastodon/identity_context';
 import { customAppIcon, domain, title } from '@/mastodon/initial_state';
 import { openNewComposer } from '@/mastodon/reducers/slices/composer';
@@ -118,7 +118,7 @@ export const LogoLockup: React.FC<{
             id='navigation_bar.powered_by_mastodon'
             defaultMessage='powered by {logo}Mastodon'
             values={{
-              logo: <IconLogo role='presentation' />,
+              logo: <MastodonLogo role='presentation' />,
             }}
           />
         </span>
