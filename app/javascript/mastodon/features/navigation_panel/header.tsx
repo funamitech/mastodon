@@ -11,6 +11,7 @@ import {
   PenNibIcon,
 } from '@phosphor-icons/react';
 
+import WordmarkLogoSvg from '@/images/logo-symbol-wordmark.svg?react';
 import { Button, IconButton } from '@/mastodon/components/button';
 import { MastodonLogo } from '@/mastodon/components/logo';
 import { useIdentity } from '@/mastodon/identity_context';
@@ -111,7 +112,10 @@ export const LogoLockup: React.FC<{
       )}
       <span className={classes.lockupContent}>
         <span className={classes.lockupName}>
-          {siteName ?? title ?? domain}
+          <WordmarkLogoSvg
+            role='img'
+            aria-label={siteName ?? title ?? domain}
+          />
         </span>
         <span className={classes.lockupPoweredBy}>
           <FormattedMessage

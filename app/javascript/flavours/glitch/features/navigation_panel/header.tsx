@@ -18,6 +18,7 @@ import { customAppIcon, domain, title } from '@/flavours/glitch/initial_state';
 import { openNewComposer } from '@/flavours/glitch/reducers/slices/composer';
 import { closeMobileMenu } from '@/flavours/glitch/reducers/slices/navigation';
 import { useAppDispatch } from '@/flavours/glitch/store';
+import WordmarkLogoSvg from '@/images/logo-symbol-wordmark.svg?react';
 
 import { getNavigationSkipLinkId } from '../ui/components/skip_links';
 
@@ -111,7 +112,10 @@ export const LogoLockup: React.FC<{
       )}
       <span className={classes.lockupContent}>
         <span className={classes.lockupName}>
-          {siteName ?? title ?? domain}
+          <WordmarkLogoSvg
+            role='img'
+            aria-label={siteName ?? title ?? domain}
+          />
         </span>
         <span className={classes.lockupPoweredBy}>
           <FormattedMessage

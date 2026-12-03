@@ -73,6 +73,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+
+  svg {
+    display: block;
+    width: auto;
+    height: 32px;
+  }
 }
 
 .lockupPoweredBy {
