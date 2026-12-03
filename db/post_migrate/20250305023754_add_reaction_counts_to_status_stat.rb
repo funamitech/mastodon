@@ -4,14 +4,17 @@ class AddReactionCountsToStatusStat < ActiveRecord::Migration[8.0]
   disable_ddl_transaction!
 
   def up
-    Status.unscoped.includes(:status_stat).find_each do |status|
-      status.status_stat.tap do |status_stat|
-        reaction_count = status.status_reactions.count
-        if reaction_count.positive?
-          status_stat.reactions_count = reaction_count
-          status_stat.save
-        end
-      end
+    # Only reacted statuses need a counter, and many of them have no
+    # status_stats row yet, so upsert one per reacted status
+    safety_assured do
+      execute <<~SQL.squish
+        INSERT INTO status_stats (status_id, reactions_count, created_at, updated_at)
+        SELECT status_id, count(*), now(), now()
+        FROM status_reactions
+        GROUP BY status_id
+        ON CONFLICT (status_id) DO UPDATE
+        SET reactions_count = EXCLUDED.reactions_count, updated_at = EXCLUDED.updated_at
+      SQL
     end
   end
 
